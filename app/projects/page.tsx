@@ -173,6 +173,16 @@ const aristo = allProjects.find(
             Instagram, YouTube, Facebook and TikTok promotional videos.
           </p> */}
         </div>
+        <div className="mb-8">
+          <Card>
+            <iframe
+              src="/infinity-sculpture/embed.html"
+              title="Interactive infinity sculpture"
+              loading="lazy"
+              className="h-[420px] w-full border-0 sm:h-[560px] lg:h-[640px]"
+            />
+          </Card>
+        </div>
         <div className="grid grid-cols-1 gap-4 mx-auto lg:mx-0 md:grid-cols-3">
           <div className="grid grid-cols-1 gap-4">
             {sorted

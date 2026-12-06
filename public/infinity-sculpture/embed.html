@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101214" />
+    <title>Interactive infinity sculpture</title>
+    <link rel="preload" href="assets/inter-400.ttf" as="font" type="font/ttf" crossorigin />
+    <script type="importmap">
+      {"imports":{"three":"./vendor/three/three.module.js"}}
+    </script>
+    <style>
+      @font-face {
+        font-family: "Infinity Inter";
+        src: url("assets/inter-400.ttf") format("truetype");
+        font-display: swap;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+      }
+
+      body {
+        overflow: hidden;
+        background: radial-gradient(ellipse at 50% 43%, #252a29 0, #101214 68%);
+        color: #f3f2e9;
+        font-family: "Infinity Inter", sans-serif;
+      }
+
+      .experience {
+        display: grid;
+        grid-template-rows: minmax(0, 1fr) auto;
+        width: min(100%, 1100px);
+        height: 100%;
+        margin-inline: auto;
+        padding: 12px clamp(14px, 3vw, 32px) 20px;
+      }
+
+      .stage {
+        position: relative;
+        min-height: 0;
+        overflow: hidden;
+        touch-action: pan-y;
+      }
+
+      .stage canvas,
+      .stage img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .stage img {
+        filter: hue-rotate(115deg);
+      }
+
+      .stage canvas {
+        cursor: grab;
+      }
+
+      .stage.dragging canvas {
+        cursor: grabbing;
+      }
+
+      .stage.ready img {
+        opacity: 0;
+      }
+
+      .prompt {
+        position: absolute;
+        top: 20px;
+        left: 18px;
+        z-index: 1;
+        color: #22d3ee;
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        border-top: 1px solid rgb(255 255 255 / 12%);
+        padding-top: 14px;
+      }
+
+      .interaction-guide {
+        margin: 0;
+        color: #a4aaa5;
+        font-size: 11px;
+        line-height: 1.5;
+        text-align: center;
+      }
+
+      button {
+        min-height: 42px;
+        border: 1px solid rgb(255 255 255 / 22%);
+        border-radius: 4px;
+        padding: 0 14px;
+        background: rgb(255 255 255 / 4%);
+        color: #f3f2e9;
+        font: inherit;
+        font-size: 12px;
+        cursor: pointer;
+      }
+
+      button:hover:not(:disabled),
+      button[aria-pressed="true"] {
+        border-color: #06b6d4;
+        color: #22d3ee;
+      }
+
+      button:focus-visible {
+        outline: 2px solid #22d3ee;
+        outline-offset: 3px;
+      }
+
+      button:disabled {
+        cursor: not-allowed;
+        opacity: 0.45;
+      }
+
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        clip-path: inset(50%);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="experience">
+      <div class="stage" id="stage" aria-label="Interactive infinity sculpture">
+        <img src="assets/poster.png" alt="A sculpted infinity loop made of metal tiles." />
+        <span class="prompt">Disturb the surface</span>
+      </div>
+      <p class="interaction-guide">Brush to scatter · Click to expand · Drag to rotate</p>
+      <p class="visually-hidden" id="hint" aria-live="polite">Disturb the surface</p>
+      <div class="toolbar" aria-label="Sculpture controls">
+        <button id="expand" type="button" disabled>Expand sculpture</button>
+        <button id="reset" type="button" disabled>Reset</button>
+        <button id="pause" type="button" disabled aria-pressed="false">Pause motion</button>
+      </div>
+    </main>
+    <script type="module">
+      const stage = document.querySelector("#stage");
+      const hint = document.querySelector("#hint");
+      const expandButton = document.querySelector("#expand");
+      const resetButton = document.querySelector("#reset");
+      const pauseButton = document.querySelector("#pause");
+      const buttons = [expandButton, resetButton, pauseButton];
+      const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+      let sculpture;
+      let paused = false;
+
+      function showFallback() {
+        sculpture?.dispose();
+        sculpture = undefined;
+        stage.classList.remove("ready");
+        buttons.forEach((button) => {
+          button.disabled = true;
+        });
+        hint.textContent = "Interactive sculpture unavailable; showing still image.";
+      }
+
+      if (reducedMotion.matches || navigator.connection?.saveData) {
+        hint.textContent = "Still image shown to respect motion or data settings.";
+      } else {
+        try {
+          const { createSculpture } = await import("./sculpture.js");
+          sculpture = await createSculpture(stage, showFallback);
+          stage.classList.add("ready");
+          sculpture.setActive(true);
+          buttons.forEach((button) => {
+            button.disabled = false;
+          });
+          pauseButton.addEventListener("click", () => {
+            paused = !paused;
+            sculpture?.setActive(!paused);
+            pauseButton.textContent = paused ? "Resume motion" : "Pause motion";
+            pauseButton.setAttribute("aria-pressed", String(paused));
+          });
+        } catch {
+          showFallback();
+        }
+      }
+    </script>
+  </body>
+</html>
