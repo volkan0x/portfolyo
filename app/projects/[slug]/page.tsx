@@ -11,14 +11,15 @@ import { sentenceCase } from "@/util/sentenceCase";
 export const revalidate = 60;
 
 type Props = {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
   const project = allProjects.find(
-    (project) => project.slug === params.slug && project.published,
+    (project) => project.slug === slug && project.published,
   );
 
   if (!project) {
@@ -37,7 +38,7 @@ const hasRedisEnv =
   !!process.env.UPSTASH_REDIS_REST_TOKEN;
 const redis = hasRedisEnv ? Redis.fromEnv() : null;
 
-export async function generateStaticParams(): Promise<Props["params"][]> {
+export async function generateStaticParams(): Promise<{ slug: string }[]> {
   return allProjects
     .filter((p) => p.published)
     .map((p) => ({
@@ -46,7 +47,7 @@ export async function generateStaticParams(): Promise<Props["params"][]> {
 }
 
 export default async function PostPage({ params }: Props) {
-  const slug = params?.slug;
+  const { slug } = await params;
   const project = allProjects.find((project) => project.slug === slug);
 
   if (!project) {

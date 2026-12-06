@@ -2,6 +2,8 @@ import "../global.css";
 import { Inter } from "next/font/google";
 import LocalFont from "next/font/local";
 import { Metadata } from "next";
+import { ClerkProvider } from "@clerk/nextjs";
+import { AuthControls } from "./components/auth-controls";
 // import { Analytics } from "./components/analytics";
 import { Analytics } from "@vercel/analytics/react";
 
@@ -113,8 +115,11 @@ export default function RootLayout({
           process.env.NODE_ENV === "development" ? "debug-screens" : undefined
         }`}
       >
-        <Analytics />
-        {children}
+        <ClerkProvider dynamic>
+          <AuthControls />
+          <Analytics />
+          {children}
+        </ClerkProvider>
       </body>
     </html>
   );

@@ -26,8 +26,8 @@ export const Navigation: React.FC = () => {
 						: "bg-zinc-900/500  border-zinc-800 "
 				}`}
 			>
-				<div className="container flex flex-row-reverse items-center justify-between p-6 mx-auto">
-					<div className="flex justify-between gap-8">
+				<div className="container flex flex-row-reverse items-center justify-between gap-2 px-4 py-6 pr-[150px] mx-auto sm:px-6 sm:pr-48">
+					<div className="flex justify-between gap-3 text-sm sm:gap-8 sm:text-base">
 						<Link
 							href="/projects"
 							className="duration-200 text-zinc-400 hover:text-zinc-100"

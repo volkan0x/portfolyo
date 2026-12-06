@@ -13,6 +13,18 @@ const nextConfig = {
 	pageExtensions: ["js", "jsx", "ts", "tsx", "md", "mdx"],
 	experimental: {
 		mdxRs: true,
+		...(process.env.NODE_ENV === "development" &&
+		process.env.CODESPACE_NAME &&
+		process.env.GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN
+			? {
+				serverActions: {
+					allowedOrigins: [
+						`${process.env.CODESPACE_NAME}-${process.env.PORT || "3000"}.${process.env.GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN}`,
+						`localhost:${process.env.PORT || "3000"}`,
+					],
+				},
+			}
+			: {}),
 	},
 };
 
