@@ -880,4 +880,4 @@ class GitalkComponent extends Component<Props, State> {
   }
 }
 
-export default GitalkComponent
+export { default } from "./guestbook";

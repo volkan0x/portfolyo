@@ -21,6 +21,13 @@ const roleIcons: Record<string, typeof Briefcase> = {
   "Frontend Developer": Code2,
 };
 
+const formatDate = (date: string) =>
+  new Intl.DateTimeFormat("en-US", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(date));
+
 export const Experience = () => {
   const [activeWorkExperience, setActiveWorkExperience] = useState<
     (typeof workExperience)[number] | null
@@ -75,6 +82,9 @@ export const Experience = () => {
                         {sentenceCase(exp.role)}
                       </h2>
                       <p className="text-sm text-zinc-400">{exp.location}</p>
+                      <p className="text-sm text-zinc-400">
+                        {formatDate(exp.startDate)} - {exp.endDate === "-" ? "Present" : formatDate(exp.endDate)}
+                      </p>
                       <div>
                         {exp.description.map((bullet, bulletIndex) => (
                           <div

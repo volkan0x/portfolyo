@@ -1,7 +1,7 @@
 export const workExperience = [
   {
     company: "Tourism Agency",
-    role: "Product Marketing",
+    role: "Product Marketing & Stuff",
     startDate: "2021-01-01",
     endDate: "2021-06-01",
     description: ["Figma", "Adobe after effects", "Email marketing", "Sales"],
@@ -44,5 +44,18 @@ export const workExperience = [
     ],
     location: "Global",
     logo: "/logos/growtechie.jpeg",
+  },
+  {
+    company: "QNB Bank",
+    role: "Sales",
+    startDate: "2025-06-01",
+    endDate: "2025-12-01",
+    description: [
+      "Presented banking products and services to prospective customers",
+      "Identified customer needs and recommended suitable solutions",
+      "Built customer relationships through direct outreach and follow-up",
+      "Supported customers through the sales and application process",
+    ],
+    location: "Bursa/Turkiye",
   },
 ];
