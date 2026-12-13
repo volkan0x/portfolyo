@@ -1,25 +1,10 @@
 "use client";
-import { Github, Mail, Twitter, Video, Youtube, Instagram } from "lucide-react";
-import { FaXTwitter } from "react-icons/fa6";
-import { FaVimeoV } from "react-icons/fa";
-import { FaMediumM } from "react-icons/fa";
+import { Github, Mail } from "lucide-react";
 import Link from "next/link";
 import { Navigation } from "../components/nav";
 import { Card } from "../components/card";
 
 const socials = [
-	// {
-	// 	icon: <FaXTwitter size={20} />,
-	// 	href: "https://twitter.com/volkan0x",
-	// 	label: "Twitter",
-	// 	handle: "@volkan0x",
-	// },
-	{
-		icon: <Instagram size={20} />,
-		href: "https://instagram.com/primeturk",
-		label: "Instagram",
-		handle: "@primeturk_",
-	},
 	{
 		icon: <Mail size={20} />,
 		href: "mailto:primeturk0x@gmail.com",
@@ -32,44 +17,16 @@ const socials = [
 		label: "GitHub",
 		handle: "volkan0x",
 	},
-	// {
-	// 	icon: <FaVimeoV size={20} />,
-	// 	href: "https://vimeo.com/user106211751",
-	// 	label: "Vimeo",
-	// 	handle: "volkan0x"
-	// },
-	// {
-	// 	icon: <Youtube size={20} />,
-	// 	href: "https://www.youtube.com/channel/UC9CJwetU8VCeQw4oeag_zMA",
-	// 	label: "youtube",
-	// 	handle: "volfcan"
-	// },
-	// {
-	// 	icon: <FaMediumM size={20} />,
-	// 	href: "https://medium.com/@VolkanBozkurt_",
-	// 	label: "medium",
-	// 	handle: "volfcan"
-	// }
 ];
-
-const socialLabels: Record<string, string> = {
-	twitter: "Twitter",
-	instagram: "Instagram",
-	email: "Email",
-	github: "GitHub",
-	vimeo: "Vimeo",
-	youtube: "YouTube",
-	medium: "Medium",
-};
 
 export default function Example() {
 	return (
 		<div className=" bg-gradient-to-tl from-zinc-900/0 via-zinc-900 to-zinc-900/0">
-			<Navigation />
+			<Navigation hideSectionLinks />
 			<div className="container flex items-center justify-center min-h-screen px-4 mx-auto">
-				<div className="grid w-full grid-cols-1 gap-8 mx-auto mt-32 sm:mt-0 sm:grid-cols-3 lg:gap-16">
+				<div className="grid w-full max-w-2xl grid-cols-1 gap-8 mx-auto mt-32 sm:mt-0 sm:grid-cols-2 lg:gap-16">
 					{socials.map((s) => (
-						<Card>
+						<Card key={s.label}>
 							<Link
 								href={s.href}
 								target="_blank"
@@ -84,7 +41,7 @@ export default function Example() {
 								</span>{" "}
 								<div className="z-10 flex flex-col items-center">
 									<span className="lg:text-xl font-medium duration-150 xl:text-3xl text-zinc-200 group-hover:text-white font-display">
-										{socialLabels[s.label] ?? s.label}
+										{s.label}
 									</span>
 									<span className="mt-4 text-sm text-center duration-1000 text-zinc-400 group-hover:text-zinc-200">
 										{s.handle}
