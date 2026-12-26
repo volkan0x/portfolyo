@@ -3,7 +3,13 @@ import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import React, { useEffect, useRef, useState } from "react";
 
-export const Navigation: React.FC = () => {
+type NavigationProps = {
+	hideSectionLinks?: boolean;
+};
+
+export const Navigation: React.FC<NavigationProps> = ({
+	hideSectionLinks = false,
+}) => {
 	const ref = useRef<HTMLElement>(null);
 	const [isIntersecting, setIntersecting] = useState(true);
 
@@ -26,21 +32,29 @@ export const Navigation: React.FC = () => {
 						: "bg-zinc-900/500  border-zinc-800 "
 				}`}
 			>
-				<div className="container flex flex-row-reverse items-center justify-between gap-2 px-4 py-6 pr-[150px] mx-auto sm:px-6 sm:pr-48">
-					<div className="flex justify-between gap-3 text-sm sm:gap-8 sm:text-base">
-						<Link
-							href="/projects"
-							className="duration-200 text-zinc-400 hover:text-zinc-100"
-						>
-							Projects
-						</Link>
-						<Link
-							href="/contact"
-							className="duration-200 text-zinc-400 hover:text-zinc-100"
-						>
-							Contact
-						</Link>
-					</div>
+				<div
+					className={`container mx-auto flex items-center px-4 py-6 sm:px-6 ${
+						hideSectionLinks
+							? ""
+							: "flex-row-reverse justify-between gap-2 pr-[150px] sm:pr-48"
+					}`}
+				>
+					{!hideSectionLinks && (
+						<div className="flex justify-between gap-3 text-sm sm:gap-8 sm:text-base">
+							<Link
+								href="/projects"
+								className="duration-200 text-zinc-400 hover:text-zinc-100"
+							>
+								Projects
+							</Link>
+							<Link
+								href="/contact"
+								className="duration-200 text-zinc-400 hover:text-zinc-100"
+							>
+								Contact
+							</Link>
+						</div>
+					)}
 
 					<Link
 						href="/"
